@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 
 export const ContactForm = () => {
-  const [status, setStatus] = useState('idle'); // 'idle' | 'sending' | 'sent'
+  const [status, setStatus] = useState('idle'); // 'idle' | 'sending' | 'sent' | 'error'
   const [formData, setFormData] = useState({
     firstName: '',
     lastName: '',
@@ -16,24 +16,47 @@ export const ContactForm = () => {
     setFormData(prev => ({ ...prev, [name]: value }));
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     setStatus('sending');
 
-    setTimeout(() => {
-      setStatus('sent');
-      setTimeout(() => {
-        setStatus('idle');
-        setFormData({
-          firstName: '',
-          lastName: '',
-          email: '',
-          phone: '',
-          service: '',
-          message: ''
-        });
-      }, 3000);
-    }, 1200);
+    try {
+      const formPayload = new FormData(e.target);
+      const accessKey = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY || "84d05a41-0105-4764-abf9-24e83d0ee8ea";
+      formPayload.append("access_key", accessKey);
+      formPayload.append("from_name", "Michevic Integrated Website");
+      if (formData.firstName || formData.lastName) {
+        formPayload.append("name", `${formData.firstName} ${formData.lastName}`.trim());
+      }
+
+      const response = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        body: formPayload
+      });
+
+      const data = await response.json();
+      if (data.success) {
+        setStatus('sent');
+        setTimeout(() => {
+          setStatus('idle');
+          setFormData({
+            firstName: '',
+            lastName: '',
+            email: '',
+            phone: '',
+            service: '',
+            message: ''
+          });
+        }, 4000);
+      } else {
+        setStatus('error');
+        setTimeout(() => setStatus('idle'), 4000);
+      }
+    } catch (err) {
+      console.error("Web3Forms Submission Error:", err);
+      setStatus('error');
+      setTimeout(() => setStatus('idle'), 4000);
+    }
   };
 
   return (
@@ -130,10 +153,18 @@ export const ContactForm = () => {
             ? 'bg-border text-silver cursor-wait' 
             : status === 'sent' 
             ? 'bg-green-500 text-ink font-extrabold' 
-            : 'bg-accent text-ink hover:bg-accent2 hover:-translate-y-0.5'
+            : status === 'error'
+            ? 'bg-red-500 text-white font-extrabold'
+            : 'bg-accent3 text-white hover:bg-[#B0185F] hover:-translate-y-0.5'
         }`}
       >
-        {status === 'sending' ? 'Sending…' : status === 'sent' ? '✓ Message Sent' : 'Send Message →'}
+        {status === 'sending' 
+          ? 'Sending…' 
+          : status === 'sent' 
+          ? '✓ Message Sent' 
+          : status === 'error'
+          ? '✕ Submission Failed'
+          : 'Send Message →'}
       </button>
     </form>
   );

@@ -16,7 +16,7 @@ const iconMap = {
 export const SocDiagram = () => {
   return (
     <div className="bg-panel border border-border p-8 relative">
-      <div className="absolute -top-[1px] left-6 bg-accent text-ink font-inter text-[0.65rem] font-bold tracking-[0.15em] px-2.5 py-0.5 uppercase">
+      <div className="absolute -top-[1px] left-6 bg-accent3 text-white font-inter text-[0.65rem] font-bold tracking-[0.15em] px-2.5 py-0.5 uppercase">
         LIVE MONITORING
       </div>
 
