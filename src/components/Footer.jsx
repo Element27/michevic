@@ -3,8 +3,13 @@ import React from 'react';
 export const Footer = () => {
   return (
     <footer className="bg-ink border-t border-border px-[5vw] py-9 flex items-center justify-between flex-wrap gap-5">
-      <div className="font-condensed font-bold text-[0.95rem] tracking-[0.12em] uppercase text-silver">
-        <em className="text-accent not-italic">MICHEVIC</em> INTEGRATED COMPANY
+      {/* <div className="font-condensed font-bold text-[0.95rem] tracking-[0.12em] uppercase text-silver">
+      </div> */}
+      <div className="flex items-center gap-2">
+        <img src="/favicon-192x192.png" alt="Michevic Integrated Company Logo" className="h-20" />
+        <h3 className="font-condensed font-bold text-[0.95rem] tracking-[0.12em] uppercase text-silver">
+          MICHEVIC INTEGRATED COMPANY
+        </h3>
       </div>
 
       <div className="flex gap-6">

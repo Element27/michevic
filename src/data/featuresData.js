@@ -29,11 +29,11 @@ export const featuresData = [
     desc: "Manage users, permissions, and camera feeds across multiple locations from a single unified platform.",
     icon: "users"
   },
-  {
-    name: "AI Video Analytics",
-    desc: "Automated detection of loitering, perimeter breaches, and unusual crowd behaviour without operator fatigue.",
-    icon: "activity"
-  },
+  // {
+  //   name: "AI Video Analytics",
+  //   desc: "Automated detection of loitering, perimeter breaches, and unusual crowd behaviour without operator fatigue.",
+  //   icon: "activity"
+  // },
   {
     name: "Fast On-Site Support",
     desc: "Dedicated technical team available for same-day emergency response and planned preventive maintenance visits.",

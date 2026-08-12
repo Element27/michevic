@@ -8,7 +8,7 @@ export const RoadmapPhase = ({ num, title, isRed, tags, cols, description }) => 
     if (tag.type === "accent") {
       styleClass = "border-accent/40 text-accent2 bg-deep";
     } else if (tag.type === "red") {
-      styleClass = "border-rose-500/40 text-rose-300 bg-deep";
+      styleClass = "border-red-500/40 text-red-300 bg-deep";
     }
 
     return (
@@ -24,12 +24,12 @@ export const RoadmapPhase = ({ num, title, isRed, tags, cols, description }) => 
   return (
     <div className="relative z-10 grid grid-cols-[56px_1fr] gap-0 mb-1">
       {/* Spine & Phase Circle */}
-      <div className="flex flex-col items-center pt-45">
+      <div className="flex flex-col items-center pt-4.5">
         <div 
           className={`w-[36px] h-[36px] rounded-full bg-deep border-2 flex items-center justify-center font-condensed font-extrabold text-[0.85rem] flex-shrink-0 relative z-10 transition-shadow ${
             isRed 
-              ? 'border-rose-500 text-rose-500 shadow-[0_0_12px_rgba(244,63,94,0.25)]' 
-              : 'border-accent text-accent shadow-[0_0_12px_rgba(14,165,233,0.25)]'
+              ? 'border-red-500 text-red-500 shadow-[0_0_12px_rgba(239,68,68,0.25)]' 
+              : 'border-accent text-accent shadow-[0_0_12px_rgba(124,58,237,0.25)]'
           }`}
         >
           {num}
@@ -39,13 +39,13 @@ export const RoadmapPhase = ({ num, title, isRed, tags, cols, description }) => 
       {/* Phase Card */}
       <div 
         className={`bg-panel border border-border my-2 ml-4 p-5 relative overflow-hidden transition-colors duration-300 ${
-          isRed ? 'hover:border-rose-500' : 'hover:border-accent'
+          isRed ? 'hover:border-red-500' : 'hover:border-accent'
         }`}
       >
         {/* Left Card Bar */}
         <div 
           className={`absolute top-0 left-0 bottom-0 w-[3px] opacity-60 ${
-            isRed ? 'bg-rose-500' : 'bg-accent'
+            isRed ? 'bg-red-500' : 'bg-accent'
           }`}
         ></div>
 
@@ -56,7 +56,7 @@ export const RoadmapPhase = ({ num, title, isRed, tags, cols, description }) => 
         >
           <h3 
             className={`font-condensed font-bold text-[1.05rem] uppercase tracking-[0.08em] ${
-              isRed ? 'text-rose-200' : 'text-white'
+              isRed ? 'text-red-300' : 'text-white'
             }`}
           >
             {title}
@@ -66,7 +66,7 @@ export const RoadmapPhase = ({ num, title, isRed, tags, cols, description }) => 
             type="button"
             className={`font-inter text-[0.65rem] tracking-[0.12em] uppercase px-2.5 py-0.75 border bg-deep cursor-pointer transition-colors ${
               isRed 
-                ? 'border-rose-500/40 text-rose-500 hover:border-rose-500' 
+                ? 'border-red-500/40 text-red-500 hover:border-red-500' 
                 : 'border-border text-accent hover:border-accent'
             }`}
           >
