@@ -10,11 +10,11 @@ export const ContactInfo = () => {
 
       {/* Phone Item */}
       <div className="flex items-start gap-4.5 mb-7.5">
-        <div className="w-[44px] h-[44px] flex-shrink-0 border border-border flex items-center justify-center bg-panel">
+        <div className="w-[44px] h-[44px] flex-shrink-0 border border-border flex items-center justify-center bg-panel mr-4 mb-2">
           <Phone className="w-[18px] h-[18px] stroke-accent fill-none stroke-[1.5]" />
         </div>
         <div>
-          <div className="font-inter text-[0.68rem] tracking-[0.16em] uppercase text-silver mb-1">Phone</div>
+          <div className="font-inter text-[0.68rem] tracking-[0.16em] uppercase text-silver">Phone</div>
           <div className="font-barlow font-medium text-[1rem] text-white">
             <a href="tel:09165927089" className="text-white hover:text-accent transition-colors no-underline">
               09165927089
@@ -25,11 +25,11 @@ export const ContactInfo = () => {
 
       {/* Email Item */}
       <div className="flex items-start gap-4.5 mb-7.5">
-        <div className="w-[44px] h-[44px] flex-shrink-0 border border-border flex items-center justify-center bg-panel">
+        <div className="w-[44px] h-[44px] flex-shrink-0 border border-border flex items-center justify-center bg-panel mr-4 mb-2">
           <Mail className="w-[18px] h-[18px] stroke-accent fill-none stroke-[1.5]" />
         </div>
         <div>
-          <div className="font-inter text-[0.68rem] tracking-[0.16em] uppercase text-silver mb-1">Email</div>
+          <div className="font-inter text-[0.68rem] tracking-[0.16em] uppercase text-silver">Email</div>
           <div className="font-barlow font-medium text-[1rem] text-white">
             <a href="mailto:info@michevic.com" className="text-white hover:text-accent transition-colors no-underline">
               info@michevic.com
@@ -40,11 +40,11 @@ export const ContactInfo = () => {
 
       {/* Operating Hours Item */}
       <div className="flex items-start gap-4.5 mb-7.5">
-        <div className="w-[44px] h-[44px] flex-shrink-0 border border-border flex items-center justify-center bg-panel">
+        <div className="w-[44px] h-[44px] flex-shrink-0 border border-border flex items-center justify-center bg-panel mr-4 mb-2">
           <Clock className="w-[18px] h-[18px] stroke-accent fill-none stroke-[1.5]" />
         </div>
         <div>
-          <div className="font-inter text-[0.68rem] tracking-[0.16em] uppercase text-silver mb-1">Operating Hours</div>
+          <div className="font-inter text-[0.68rem] tracking-[0.16em] uppercase text-silver">Operating Hours</div>
           <div className="font-barlow font-medium text-[1rem] text-white">
             Mon – Fri: 8:00 AM – 6:00 PM
           </div>
