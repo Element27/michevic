@@ -38,6 +38,6 @@ jobs:
         username: ${{ secrets.FTP_USERNAME }}
         password: ${{ secrets.FTP_PASSWORD }}
         # Change 'build/' to 'dist/' if using Vite
-        local-dir: ./build/ 
+        local-dir: ./dist/ 
         # Make sure this has a trailing slash
         server-dir: /
