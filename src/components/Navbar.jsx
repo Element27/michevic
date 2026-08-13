@@ -5,7 +5,7 @@ export const Navbar = () => {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 bg-[#0A0813]/90 backdrop-blur-md border-b border-border px-[5vw] h-[68px] flex items-center justify-between transition-all duration-300">
+    <nav className="fixed top-0 left-0 right-0 z-50 bg-[#0A0813]/90 backdrop-blur-md border-b border-border px-[5vw] h-auto lg:h-[68px] flex items-center justify-between transition-all duration-300 py-4">
       {/* <a href="#" className="flex items-center gap-3 no-underline group">
         <div className="w-[36px] h-[36px] border-2 border-accent [clip-path:polygon(50%_0%,100%_25%,100%_70%,50%_100%,0%_70%,0%_25%)] bg-gradient-to-br from-panel to-border flex items-center justify-center relative transition-transform duration-300 group-hover:scale-105">
           <span className="text-accent text-[13px]">✦</span>
@@ -14,10 +14,19 @@ export const Navbar = () => {
           <em className="not-italic text-accent">MICHEVIC</em> INTEGRATED
         </span>
       </a> */}
-      <div className='w-80'>
+      <div className='w-80 sm:hidden block'>
+        {/* <img
+          src='/logo_primary.png'
+          alt="Michevic Integrated Company"
+        /> */}
+        <img src="/favicon-192x192.png" alt="Michevic Integrated Company Logo" className="h-12" />
+      </div>
+      <div className='w-80 sm:block hidden'>
+
+        {/* <img src="/favicon-192x192.png" alt="Michevic Integrated Company Logo" className="h-20" /> */}
         <img
-          src='/logo_primary.png' 
-          alt="Michevic Integrated Company" 
+          src='/logo_primary.png'
+          alt="Michevic Integrated Company"
         />
       </div>
 
